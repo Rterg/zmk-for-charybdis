@@ -1,0 +1,9 @@
+config KEYPEEK_PERS_BATTERY
+    bool "Send battery levels of both halves to the host over Raw HID"
+    depends on RAW_HID
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+    default y
+    help
+      Sends the central's and the peripherals' battery levels as a Raw HID
+      packet (marker 0xBA) whenever a level changes, and on request from
+      the host. See modules/keypeek-pers-battery/README.md for the format.

@@ -1,0 +1,6 @@
+# KeyPeek-Pers: makes this config repository a Zephyr module so the build picks up
+# the local battery notifier (the ZMK build workflow adds it via ZMK_EXTRA_MODULES).
+name: keypeek-pers
+build:
+  cmake: modules/keypeek-pers-battery
+  kconfig: modules/keypeek-pers-battery/Kconfig
