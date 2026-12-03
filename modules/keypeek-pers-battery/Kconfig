@@ -1,6 +1,7 @@
 config KEYPEEK_PERS_BATTERY
     bool "Send battery levels of both halves to the host over Raw HID"
     depends on RAW_HID
+    depends on ZMK_BATTERY_REPORTING
     depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
     default y
     help

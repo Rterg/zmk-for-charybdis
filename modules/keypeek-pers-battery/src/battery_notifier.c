@@ -88,12 +88,14 @@ static bool is_levels_request(const struct raw_hid_received_event *ev) {
 }
 
 static int pers_battery_listener(const zmk_event_t *eh) {
+#if IS_ENABLED(CONFIG_ZMK_BATTERY_REPORTING)
     const struct zmk_battery_state_changed *own = as_zmk_battery_state_changed(eh);
     if (own != NULL) {
         central_level = own->state_of_charge;
         k_work_submit(&send_levels_work);
         return ZMK_EV_EVENT_BUBBLE;
     }
+#endif
 
 #if IS_ENABLED(CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING)
     const struct zmk_peripheral_battery_state_changed *peripheral =
