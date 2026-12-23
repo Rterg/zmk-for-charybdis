@@ -2,8 +2,9 @@
  * KeyPeek-Pers "layer / slow trackball" key.
  *
  * Tap: switch to the layer, like &to. Hold: the trackball is slow until release. Slow mode
- * starts with the press itself and the host is told at once, so there is no wait. The layer switches on release, or as
- * soon as another key is pressed within the tapping term, so fast typing is not affected.
+ * starts with the press itself and the host is told at once, so there is no wait. The
+ * layer switches on release, or as soon as another key is pressed within the tapping term,
+ * so fast typing is not affected.
  *
  * SPDX-License-Identifier: MIT
  */
