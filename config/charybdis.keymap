@@ -48,6 +48,12 @@
     };
 
     behaviors {
+        // KeyPeek-Pers: tap = switch to the layer, hold = slow trackball
+        to_slow: to_slow {
+            compatible = "keypeek-pers,behavior-to-slow";
+            #binding-cells = <1>;
+            display-name = "Layer / Slow Trackball";
+        };
     };
 
     macros {
@@ -98,7 +104,7 @@
 &kp TAB         &kp Q   &kp W   &kp E         &kp R      &kp T       &kp Y      &kp U      &kp I      &kp O             &kp P     &kp BSLH
 &kp LEFT_SHIFT  &kp A   &kp S   &kp D         &kp F      &kp G       &kp H      &kp J      &kp K      &kp L             &kp SEMI  &kp SQT
 &kp LCTRL       &kp Z   &kp X   &kp C         &kp V      &kp B       &kp N      &kp M      &kp COMMA  &kp LEFT_BRACKET  &kp FSLH  &kp MINUS
-                                &kp LEFT_ALT  &kp SPACE  &to 1       &mt LGUI F13  &kp LANG1
+                                &kp LEFT_ALT  &kp SPACE  &to_slow 1       &mt LGUI F13  &kp LANG1
                                               &mkp MB1   &mkp MB2    &kp ENTER
             >;
 
@@ -119,7 +125,7 @@
 &kp CAPS        &none            &none            &none            &none            &none         &none      &none     &kp UP      &none              &none    &none
 &kp LEFT_SHIFT  &none            &none            &none            &bt BT_NXT       &bt BT_CLR    &none      &kp LEFT  &kp DOWN    &kp RIGHT          &none    &none
 &kp LCTRL       &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &rgb_ug RGB_EFF  &rgb_ug RGB_TOG  &none         &none      &none     &kp PERIOD  &kp RIGHT_BRACKET  &none    &kp EQUAL
-                                                  &kp LEFT_ALT     &kp SPACE        &to 0         &mo 2      &kp F13
+                                                  &kp LEFT_ALT     &kp SPACE        &to_slow 0         &mo 2      &kp F13
                                                                    &mkp MB1         &mkp MB2      &kp ENTER
             >;
 sensor-bindings = <&scroll_vertical_encoder>,

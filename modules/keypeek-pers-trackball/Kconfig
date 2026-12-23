@@ -1,0 +1,12 @@
+config KEYPEEK_PERS_TRACKBALL
+    bool "Trackball speed adjustable from the host, with a slow mode"
+    depends on RAW_HID
+    depends on PMW3610
+    depends on ZMK_POINTING
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+    depends on DT_HAS_KEYPEEK_PERS_INPUT_PROCESSOR_TRACKBALL_ENABLED
+    default y
+    help
+      Scales trackball movement after the sensor driver. The speeds are set by the
+      KeyPeek-Pers app over Raw HID (marker 0xBB) and stored on the keyboard.
+      See modules/keypeek-pers-trackball/README.md.

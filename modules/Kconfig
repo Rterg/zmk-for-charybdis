@@ -1,0 +1,2 @@
+rsource "keypeek-pers-battery/Kconfig"
+rsource "keypeek-pers-trackball/Kconfig"

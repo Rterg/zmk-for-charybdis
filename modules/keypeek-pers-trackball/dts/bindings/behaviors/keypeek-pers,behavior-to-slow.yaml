@@ -1,0 +1,11 @@
+description: Tap switches to a layer, holding slows the trackball down
+
+compatible: "keypeek-pers,behavior-to-slow"
+
+include: one_param.yaml
+
+properties:
+  tapping-term-ms:
+    type: int
+    default: 200
+    description: Releasing earlier than this switches the layer

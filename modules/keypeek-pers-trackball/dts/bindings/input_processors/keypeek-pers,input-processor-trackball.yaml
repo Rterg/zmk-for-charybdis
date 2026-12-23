@@ -1,0 +1,11 @@
+description: KeyPeek-Pers trackball speed (pointer, scroll, slow mode)
+
+compatible: "keypeek-pers,input-processor-trackball"
+
+include: ip_zero_param.yaml
+
+properties:
+  scroll-layers:
+    type: array
+    required: true
+    description: Layers on which, while topmost, the trackball scrolls instead of moving the pointer
