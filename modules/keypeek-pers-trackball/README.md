@@ -7,7 +7,7 @@ builds only into the central half (the right one, which has the trackball).
 sensor -> PMW3610 driver -> this module -> ZMK -> PC
 ```
 
-- The sensor always runs at `CONFIG_PMW3610_CPI` (3200). The module scales its counts down
+- The sensor always runs at `CONFIG_PMW3610_CPI` (1600). The module scales its counts down
   to the chosen speed and carries fractions over, so slow movement is not lost.
 - On the layers in `scroll-layers` the module turns movement into scrolling. The driver's
   own `scroll-layers` and `CONFIG_PMW3610_SCROLL_TICK` are not used.

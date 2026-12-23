@@ -56,6 +56,18 @@ int main(void) {
     s.y += pers_scroll_weight(4096, 400, 100);
     CHECK(pers_take_scroll_steps(&s, 3200, &horizontal) == 28);
 
+    /* The resolution in use, 1600 CPI: same speeds from half the counts. */
+    int32_t rem = 0, sum = 0;
+    for (int i = 0; i < 1600; i++) {
+        sum += pers_scale_pointer(1, 400, 100, 1600, &rem);
+    }
+    CHECK(sum == 400);
+    s = (struct pers_scroll_state){0};
+    s.y += pers_scroll_weight(283, 100, 100);
+    CHECK(pers_take_scroll_steps(&s, 1600, &horizontal) == 0);
+    s.y += pers_scroll_weight(1, 100, 100);
+    CHECK(pers_take_scroll_steps(&s, 1600, &horizontal) == 1);
+
     puts("ok");
     return 0;
 }
