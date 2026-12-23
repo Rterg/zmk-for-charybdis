@@ -13,7 +13,7 @@ Units are centi-keys; rotation is centi-degrees clockwise around the key center.
 import io, re, sys
 
 TOTAL = 15.5  # overall width in key units; right half is the mirror image of the left
-STAGGER = [0.40, 0.40, 0.00, 0.00, 0.10, 0.10]  # column drop: outer pinky .. inner index
+STAGGER = [0.35, 0.35, 0.00, 0.00, 0.10, 0.10]  # column drop: outer pinky .. inner index
 
 # Left thumb cluster: (x, y, clockwise degrees), outer -> inner
 THUMB_TOP = [(3.55, 4.40, 10), (4.65, 4.62, 20), (5.75, 5.05, 30)]
