@@ -103,8 +103,8 @@
 &kp ESC         &kp N1  &kp N2  &kp N3        &kp N4     &kp N5      &kp N6     &kp N7     &kp N8     &kp N9            &kp N0    &kp BACKSPACE
 &kp TAB         &kp Q   &kp W   &kp E         &kp R      &kp T       &kp Y      &kp U      &kp I      &kp O             &kp P     &kp BSLH
 &kp LEFT_SHIFT  &kp A   &kp S   &kp D         &kp F      &kp G       &kp H      &kp J      &kp K      &kp L             &kp SEMI  &kp SQT
-&kp LCTRL       &kp Z   &kp X   &kp C         &kp V      &kp B       &kp N      &kp M      &kp COMMA  &kp LEFT_BRACKET  &kp FSLH  &kp MINUS
-                                &kp LEFT_ALT  &kp SPACE  &to_slow 1       &mt LGUI F13  &kp LANG1
+&kp LCTRL       &kp Z   &kp X   &kp C         &kp V      &kp B       &kp N      &kp M      &kp COMMA  &kp PERIOD        &kp FSLH  &kp MINUS
+                                &kp LEFT_ALT  &kp SPACE  &to_slow 1       &kp LEFT_GUI  &lt 3 LANG1
                                               &mkp MB1   &mkp MB2    &kp ENTER
             >;
 
@@ -121,12 +121,12 @@
 
             display-name = "Mouse";
             bindings = <
-&kp F1          &kp F2           &kp F3           &kp F4           &kp F5           &kp F6        &kp F7     &kp F8    &kp F9      &kp F10            &kp F11  &kp F12
-&kp CAPS        &none            &none            &none            &none            &none         &none      &none     &kp UP      &none              &none    &none
-&kp LEFT_SHIFT  &none            &none            &none            &bt BT_NXT       &bt BT_CLR    &none      &kp LEFT  &kp DOWN    &kp RIGHT          &none    &none
-&kp LCTRL       &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &rgb_ug RGB_EFF  &rgb_ug RGB_TOG  &none         &none      &none     &kp PERIOD  &kp RIGHT_BRACKET  &none    &kp EQUAL
-                                                  &kp LEFT_ALT     &kp SPACE        &to_slow 0         &mo 2      &kp F13
-                                                                   &mkp MB1         &mkp MB2      &kp ENTER
+&kp ESC         &kp F1     &kp F2     &kp F3           &kp F4     &kp F5           &kp F6            &kp F7        &kp F8    &kp F9        &kp F10  &kp DELETE
+&kp CAPS        &kp LC(W)  &kp HOME   &kp LC(LS(TAB))  &kp END    &kp PAGE_UP      &kp C_MUTE        &kp C_VOL_DN  &kp UP    &kp C_VOL_UP  &kp F11  &kp F12
+&kp LEFT_SHIFT  &mkp MB3   &mkp MB4   &kp LC(TAB)      &mkp MB5   &kp PAGE_DOWN    &kp C_PLAY_PAUSE  &kp LEFT      &kp DOWN  &kp RIGHT     &trans   &trans
+&kp LCTRL       &kp LC(Z)  &kp LC(X)  &kp LC(C)        &kp LC(V)  &kp PRINTSCREEN  &kp C_PREVIOUS    &kp C_NEXT    &trans    &trans        &trans   &trans
+                                      &kp LEFT_ALT     &kp SPACE  &to_slow 0       &mo 2             &kp F13
+                                                       &mkp MB1   &mkp MB2         &kp ENTER
             >;
 sensor-bindings = <&scroll_vertical_encoder>,
                  //<&inc_dec_kp A B>;
@@ -139,12 +139,12 @@ sensor-bindings = <&scroll_vertical_encoder>,
 
             display-name = "System";
             bindings = <
-&bootloader  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &bootloader
-&trans  &trans  &trans  &trans  &trans  &none     &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &none     &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+&bootloader  &trans           &trans           &trans           &trans           &trans      &trans  &trans  &trans  &trans  &trans  &bootloader
+&trans       &trans           &trans           &trans           &trans           &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans       &trans           &trans           &trans           &bt BT_NXT       &bt BT_CLR  &trans  &trans  &trans  &trans  &trans  &trans
+&trans       &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &rgb_ug RGB_EFF  &rgb_ug RGB_TOG  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+                                               &trans           &trans           &trans      &trans  &trans
+                                                                &trans           &trans      &trans
             >;
 sensor-bindings = <&scroll_vertical_encoder>,
                  //<&inc_dec_kp A B>;
@@ -154,13 +154,15 @@ sensor-bindings = <&scroll_vertical_encoder>,
         };
 
         layer_3 {
+
+            display-name = "Code";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+&kp GRAVE  &kp F1  &kp F2    &kp F3    &kp F4     &kp F5           &kp F6  &kp F7            &kp F8             &kp F9     &kp F10  &kp DELETE
+&kp F13    &trans  &kp HOME  &kp UP    &kp END    &kp PAGE_UP      &trans  &kp LEFT_BRACE    &kp RIGHT_BRACE    &kp PLUS   &kp F11  &kp F12
+&trans     &trans  &kp LEFT  &kp DOWN  &kp RIGHT  &kp PAGE_DOWN    &trans  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp EQUAL  &trans   &trans
+&trans     &trans  &trans    &trans    &trans     &kp PRINTSCREEN  &trans  &trans            &trans             &trans     &trans   &trans
+                             &trans    &trans     &trans           &trans  &trans
+                                       &trans     &trans           &trans
             >;
         };
 
