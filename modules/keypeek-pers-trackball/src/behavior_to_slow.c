@@ -2,7 +2,7 @@
  * KeyPeek-Pers "layer / slow trackball" key.
  *
  * Tap: switch to the layer, like &to. Hold: the trackball is slow until release. Slow mode
- * starts with the press itself, so there is no wait. The layer switches on release, or as
+ * starts with the press itself and the host is told at once, so there is no wait. The layer switches on release, or as
  * soon as another key is pressed within the tapping term, so fast typing is not affected.
  *
  * SPDX-License-Identifier: MIT
@@ -35,28 +35,10 @@ static struct {
     int64_t pressed_at;
 } key;
 
-/* The host was told that slow mode is on. */
-static bool slow_reported;
-
-/* Runs once the key has been held for the tapping term, so taps do not flash on screen. */
-static void hold_work_cb(struct k_work *work) {
-    ARG_UNUSED(work);
-    if (key.held) {
-        slow_reported = true;
-        pers_trackball_report();
-    }
-}
-
-static K_WORK_DELAYABLE_DEFINE(hold_work, hold_work_cb);
-
 static void finish(bool switch_layer) {
     key.held = false;
-    k_work_cancel_delayable(&hold_work);
     pers_trackball_set_slow(false);
-    if (slow_reported) {
-        slow_reported = false;
-        pers_trackball_report();
-    }
+    pers_trackball_report();
     if (switch_layer) {
         zmk_keymap_layer_to(key.layer);
     }
@@ -69,7 +51,7 @@ static int on_pressed(struct zmk_behavior_binding *binding,
     key.layer = binding->param1;
     key.pressed_at = event.timestamp;
     pers_trackball_set_slow(true);
-    k_work_reschedule(&hold_work, K_MSEC(TAPPING_TERM_MS));
+    pers_trackball_report();
     return ZMK_BEHAVIOR_OPAQUE;
 }
 

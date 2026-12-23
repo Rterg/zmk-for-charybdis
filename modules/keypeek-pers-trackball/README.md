@@ -32,7 +32,7 @@ little-endian.
 | 7 | 1 while slow mode is held |
 | 8-9 | sensor CPI, the highest pointer speed |
 
-Sent as the answer to a request or a set packet, and when slow mode starts (after 200 ms)
+Sent as the answer to a request or a set packet, and when slow mode starts (on key press)
 or ends.
 
 ### PC to keyboard
